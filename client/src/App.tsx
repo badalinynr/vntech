@@ -5,12 +5,35 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+// Pages
+import Home from "@/pages/Home";
+import Services from "@/pages/Services";
+import Industries from "@/pages/Industries";
+import About from "@/pages/About";
+import Careers from "@/pages/Careers";
+import Insights from "@/pages/Insights";
+import BlogPost from "@/pages/BlogPost";
+import Contact from "@/pages/Contact";
+
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Home} />
+      
+      {/* Services Dynamic Route */}
+      <Route path="/services/:slug" component={Services} />
+      
+      <Route path="/industries" component={Industries} />
+      <Route path="/about" component={About} />
+      <Route path="/careers" component={Careers} />
+      
+      {/* Blog Routes */}
+      <Route path="/insights" component={Insights} />
+      <Route path="/insights/:slug" component={BlogPost} />
+      
+      <Route path="/contact" component={Contact} />
+      
+      {/* Fallback */}
       <Route component={NotFound} />
     </Switch>
   );
